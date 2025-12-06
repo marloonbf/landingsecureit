@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Earlick Forte™ – Supporto per l'Udito</title>
+
+  <style>
+    :root {
+      --card-bg: #ffffff;
+      --accent: #2563eb;
+      --accent-dark: #1e40af;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --border-soft: #e5e7eb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      /* FUNDO COM A IMAGEM QUE VOCÊ MANDOU */
+      background:
+        linear-gradient(to bottom, rgba(15,23,42,0.65), rgba(15,23,42,0.65)),
+        url("earlick-bg.jpg") center / cover no-repeat fixed;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .page {
+      max-width: 900px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 24px;
+      background: rgba(249, 250, 251, 0.96);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(15,23,42,0.55);
+    }
+
+    @media (max-width: 780px) {
+      body {
+        padding: 12px;
+      }
+      .page {
+        grid-template-columns: 1fr;
+        padding: 18px;
+        border-radius: 16px;
+        gap: 16px;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 20px 20px 18px;
+      border: 1px solid rgba(148,163,184,0.35);
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #1e40af;
+      background: #dbeafe;
+      border-radius: 999px;
+      padding: 4px 10px;
+      margin-bottom: 10px;
+      letter-spacing: .05em;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    ul.benefits {
+      list-style: none;
+      margin-bottom: 16px;
+    }
+
+    ul.benefits li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    ul.benefits li::before {
+      content: "✔";
+      color: var(--accent);
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .cta-area {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 12px 25px rgba(37,99,235,0.45);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .btn-secondary:hover {
+      background: #d1d5db;
+      transform: translateY(-1px);
+    }
+
+    .right {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .prod-img {
+      max-width: 220px;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @media (max-width: 780px) {
+      .prod-img {
+        max-width: 170px; /* menor no celular */
+      }
+    }
+
+    /* COOKIE BANNER */
+    .cookie-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #f9fafb;
+      border-top: 1px solid var(--border-soft);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      z-index: 9999;
+    }
+
+    .cookie-banner p {
+      margin: 0;
+      color: #4b5563;
+    }
+
+    .cookie-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .cookie-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cookie-settings {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .cookie-accept {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    @media (max-width: 640px) {
+      .cookie-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .cookie-actions {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="page">
+    <section class="card">
+      <div class="badge-top">Pagina informativa Earlick Forte™</div>
+
+      <h1>Supporta l’Udito e il Benessere dell’Orecchio</h1>
+
+      <p class="subtitle">
+        Earlick Forte™ è un supporto pensato per il comfort uditivo e il benessere generale dell’orecchio,
+        da abbinare a uno stile di vita equilibrato.
+      </p>
+
+      <ul class="benefits">
+        <li>Contribuisce al benessere dell’orecchio.</li>
+        <li>Supporto quotidiano per il comfort uditivo.</li>
+        <li>Formula con ingredienti selezionati.</li>
+        <li>Facile da assumere nella routine di ogni giorno.</li>
+      </ul>
+
+      <div class="cta-area">
+        <button class="btn btn-primary"
+          onclick="window.location.href='https://5adb6f.asdnecfoqwq.cc/?target=-7EBNQCgQAAAfApAQDUo4ABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx&al=94812&ap=-1'">
+          Acquista Earlick Forte™ Ora
+        </button>
+
+        <button class="btn btn-secondary"
+          onclick="window.location.href='https://5adb6f.asdnecfoqwq.cc/?target=-7EBNQCgQAAAfApAQDUo4ABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx&al=94812&ap=-1'">
+          Vai alla Pagina Ufficiale
+        </button>
+      </div>
+    </section>
+
+    <aside class="right">
+      <!-- coloca aqui a imagem do frasco, por ex.: earlick-bottle.png -->
+      <img src="./IN_Acuflex_03 (1).png" class="prod-img" alt="Earlick Forte bottiglia" />
+    </aside>
+  </main>
+
+  <!-- COOKIE BANNER: BOTÕES MANDANDO PARA O SEU LINK -->
+  <div id="cookie-banner" class="cookie-banner">
+    <p>Utilizziamo i cookie per migliorare la tua esperienza. Leggi l’informativa completa nella pagina ufficiale.</p>
+
+    <div class="cookie-actions">
+      <button class="cookie-btn cookie-settings"
+        onclick="window.location.href='https://5adb6f.asdnecfoqwq.cc/?target=-7EBNQCgQAAAfApAQDUo4ABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx&al=94812&ap=-1'">
+        Impostazioni
+      </button>
+
+      <button class="cookie-btn cookie-accept"
+        onclick="window.location.href='https://5adb6f.asdnecfoqwq.cc/?target=-7EBNQCgQAAAfApAQDUo4ABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx&al=94812&ap=-1'">
+        Accetta Tutto
+      </button>
+    </div>
+  </div>
+
+</body>
+</html>
